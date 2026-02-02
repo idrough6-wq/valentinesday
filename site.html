@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Proposal</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(to bottom, #ffb6c1, #ff69b4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+        .heart {
+            position: absolute;
+            color: #ff1493;
+            font-size: 2em;
+            animation: float 8s infinite linear;
+            opacity: 0.7;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(90deg); }
+            50% { transform: translateY(0) rotate(180deg); }
+            75% { transform: translateY(20px) rotate(270deg); }
+        }
+        .rose {
+            position: absolute;
+            font-size: 3em;
+            opacity: 0.8;
+        }
+        .rose.top-left { top: 10px; left: 10px; }
+        .rose.top-right { top: 10px; right: 10px; }
+        .rose.bottom-left { bottom: 10px; left: 10px; }
+        .rose.bottom-right { bottom: 10px; right: 10px; }
+        h1 {
+            font-size: 3.5em; /* Made bigger */
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            z-index: 10;
+        }
+        h1 .name {
+            font-weight: bold; /* Emphasize Reetika */
+            text-transform: capitalize; /* Ensures R is caps */
+        }
+        .buttons {
+            display: flex;
+            gap: 20px;
+            z-index: 10;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 15px; /* More rounded */
+            cursor: pointer;
+            transition: all 0.3s ease; /* Smooth transitions */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Shadow for depth */
+            animation: pulse 2s infinite; /* Subtle pulse */
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        #yes {
+            background: linear-gradient(to right, #ff1493, #ff69b4); /* Gradient */
+            color: white;
+        }
+        #yes:hover {
+            background: linear-gradient(to right, #ff69b4, #ff1493);
+            transform: scale(1.1); /* Scale up on hover */
+            box-shadow: 0 6px 12px rgba(255,20,147,0.5); /* Glow effect */
+        }
+        #no {
+            background: linear-gradient(to right, #ccc, #aaa); /* Gradient */
+            color: black;
+            position: relative;
+        }
+        #no:hover {
+            background: linear-gradient(to right, #aaa, #888);
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        .thank-you {
+            display: none;
+            text-align: center;
+            color: white;
+            font-size: 1.5em;
+            z-index: 10;
+            max-width: 80%;
+            line-height: 1.6;
+        }
+    </style>
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <!-- Roses at Corners -->
+    <div class="rose top-left">🌹</div>
+    <div class="rose top-right">🌹</div>
+    <div class="rose bottom-left">🌹</div>
+    <div class="rose bottom-right">🌹</div>
+
+    <!-- Scattered Hearts (Random Positions) -->
+    <div class="heart" style="top: 10%; left: 10%;">❤️</div>
+    <div class="heart" style="top: 20%; left: 30%;">💖</div>
+    <div class="heart" style="top: 15%; left: 50%;">💕</div>
+    <div class="heart" style="top: 25%; left: 70%;">❤️</div>
+    <div class="heart" style="top: 30%; left: 20%;">💖</div>
+    <div class="heart" style="top: 35%; left: 40%;">💕</div>
+    <div class="heart" style="top: 40%; left: 60%;">❤️</div>
+    <div class="heart" style="top: 45%; left: 80%;">💖</div>
+    <div class="heart" style="top: 50%; left: 15%;">💕</div>
+    <div class="heart" style="top: 55%; left: 35%;">❤️</div>
+    <div class="heart" style="top: 60%; left: 55%;">💖</div>
+    <div class="heart" style="top: 65%; left: 75%;">💕</div>
+    <div class="heart" style="top: 70%; left: 25%;">❤️</div>
+    <div class="heart" style="top: 75%; left: 45%;">💖</div>
+    <div class="heart" style="top: 80%; left: 65%;">💕</div>
+    <div class="heart" style="top: 85%; left: 85%;">❤️</div>
+    <div class="heart" style="top: 5%; left: 90%;">💖</div>
+    <div class="heart" style="top: 90%; left: 5%;">💕</div>
+    <!-- Add more for even distribution -->
+    <div class="heart" style="top: 12%; left: 85%;">❤️</div>
+    <div class="heart" style="top: 22%; left: 5%;">💖</div>
+    <div class="heart" style="top: 32%; left: 95%;">💕</div>
+    <div class="heart" style="top: 42%; left: 10%;">❤️</div>
+    <div class="heart" style="top: 52%; left: 90%;">💖</div>
+    <div class="heart" style="top: 62%; left: 20%;">💕</div>
+    <div class="heart" style="top: 72%; left: 80%;">❤️</div>
+    <div class="heart" style="top: 82%; left: 30%;">💖</div>
+
+    <div id="proposal">
+        <h1><span class="name">Reetika</span>, will you be my Valentine?</h1>
+        <div class="buttons">
+            <button id="yes">Yes</button>
+            <button id="no">No</button>
+        </div>
+    </div>
+
+    <div class="thank-you" id="thankYou">
+        <h1>Thank you my love! 💕</h1>
+        <p>Reetika, you've made my heart skip a beat! From the moment I met you, I knew you were special. Your smile lights up my world, and I can't imagine spending Valentine's Day or any day without you. You're my everything, my forever Valentine. I love you more than words can say! You'll always be my sweet kuchupuchu baby and I'll always treat you and keep you the happiest you've ever been! Thankyouuuu for accepting my proposal I knew it I loveee youuu babee! ❤️</p>
+    </div>
+
+    <script>
+        const noButton = document.getElementById('no');
+        const yesButton = document.getElementById('yes');
+        const proposal = document.getElementById('proposal');
+        const thankYou = document.getElementById('thankYou');
+
+        let isMoving = false; // Flag to prevent rapid moves
+
+        // Function to move the No button to a random corner
+        function moveNoButton() {
+            const corners = [
+                { top: '10%', left: '10%' },
+                { top: '10%', right: '10%' },
+                { bottom: '10%', left: '10%' },
+                { bottom: '10%', right: '10%' }
+            ];
+            const randomCorner = corners[Math.floor(Math.random() * corners.length)];
+            noButton.style.position = 'absolute';
+            Object.assign(noButton.style, randomCorner);
+        }
+
+        // Move No button on hover (continuous)
+        noButton.addEventListener('mouseover', () => {
+            if (!isMoving) {
+                isMoving = true;
+                moveNoButton();
+                setTimeout(() => isMoving = false, 500); // Allow move every 0.5 seconds
+            }
+        });
+
+        // On Yes click, trigger confetti and show thank you
+        yesButton.addEventListener('click', () => {
+            // Confetti effect
+            confetti({
+                particleCount: 200,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+            // Hide proposal and show thank you after a short delay
+            setTimeout(() => {
+                proposal.style.display = 'none';
+                thankYou.style.display = 'block';
+            }, 1000); // 1 second delay for effect
+        });
+    </script>
+</body>
+</html>
